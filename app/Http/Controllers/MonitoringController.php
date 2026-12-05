@@ -5,10 +5,11 @@ namespace App\Http\Controllers;
 use App\Models\Invoice;
 use App\Models\FollowUp;
 use App\Models\User;
-use App\Models\CollectionLetter; // Pastikan Model ini ada
+use App\Models\CollectionLetter;
 use App\Models\Customer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Str;
 use Inertia\Inertia;
 use Carbon\Carbon;
 
@@ -157,7 +158,7 @@ class MonitoringController extends Controller
         $invoice = Invoice::where('invoice_id', $validated['invoice_id'])->firstOrFail();
 
         FollowUp::create([
-            'follow_up_id' => 'FU-' . time() . rand(100, 999),
+            'follow_up_id' => 'FU-'.strtoupper(Str::random(12)),
             'invoice_id' => $validated['invoice_id'],
             'customer_id' => $invoice->customer_id, 
             'sales_staff_id' => Auth::user()->user_id, 
@@ -174,60 +175,43 @@ class MonitoringController extends Controller
     public function storeLetter(Request $request)
     {
         $validated = $request->validate([
-            'invoice_id' => 'required',
-            'tipe_surat' => 'required',
-            'periode_mulai' => 'required',
-            'periode_akhir' => 'required',
-            'jatuh_tempo_surat' => 'required|date',
+            'invoice_id' => 'required|exists:invoices,invoice_id',
+            'tipe_surat' => 'required|in:'.implode(',', array_keys(CollectionLetter::TYPES)),
+            'periode_mulai' => 'required|date',
+            'periode_akhir' => 'required|date|after_or_equal:periode_mulai',
+            'jatuh_tempo_surat' => 'required|date|after_or_equal:today',
+            'catatan' => 'nullable|string|max:500',
         ]);
 
         $invoice = Invoice::where('invoice_id', $validated['invoice_id'])->firstOrFail();
-
-        // Mapping Tipe Surat
-        $tipeSuratDB = $this->mapTipeSurat($validated['tipe_surat']);
-
-        // Generate No Surat (Contoh Sederhana)
-        $noSurat = rand(100,999) . '/COLL/PLN/' . $this->getRomawi(date('n')) . '/' . date('Y');
+        $noSurat = CollectionLetter::nextNumber();
+        $periode = fn ($d) => Carbon::parse($d)->locale('id')->translatedFormat('M Y');
 
         CollectionLetter::create([
-            'letter_id' => 'LET-' . time() . rand(100, 999),
+            'letter_id' => 'LET-'.strtoupper(Str::random(12)),
             'no_surat' => $noSurat,
             'invoice_id' => $invoice->invoice_id,
-            'tipe_surat' => $tipeSuratDB, 
+            'tipe_surat' => $validated['tipe_surat'],
             'tanggal_surat' => now(),
-            'periode_tagihan' => $validated['periode_mulai'] . ' s/d ' . $validated['periode_akhir'],
+            'periode_tagihan' => $periode($validated['periode_mulai']).' - '.$periode($validated['periode_akhir']),
             'nilai_tagihan' => $invoice->total_tagihan,
             'tanggal_jatuh_tempo' => $validated['jatuh_tempo_surat'],
             'aging_category' => is_numeric($invoice->aging_category) ? $invoice->aging_category : 0,
             'created_by' => Auth::user()->user_id,
         ]);
 
-        // Simpan History ke FollowUp juga agar terlacak
+        // Catat juga di riwayat follow-up agar terlacak
         FollowUp::create([
-            'follow_up_id' => 'FU-LET-' . time(),
+            'follow_up_id' => 'FU-'.strtoupper(Str::random(12)),
             'invoice_id' => $invoice->invoice_id,
             'customer_id' => $invoice->customer_id,
             'sales_staff_id' => Auth::user()->user_id,
-            'status_progress' => $tipeSuratDB,
-            'catatan' => "Membuat Surat " . $validated['tipe_surat'] . " (No: $noSurat)",
+            'status_progress' => $validated['tipe_surat'],
+            'catatan' => CollectionLetter::TYPES[$validated['tipe_surat']]." No. $noSurat"
+                .(empty($validated['catatan']) ? '' : ' — '.$validated['catatan']),
             'status_follow_up' => 'sudah',
         ]);
 
         return redirect()->back()->with('success', 'Surat berhasil dibuat.');
-    }
-
-    // --- HELPERS ---
-    private function getRomawi($bulan) {
-        $map = [1=>'I', 2=>'II', 3=>'III', 4=>'IV', 5=>'V', 6=>'VI', 7=>'VII', 8=>'VIII', 9=>'IX', 10=>'X', 11=>'XI', 12=>'XII'];
-        return $map[$bulan] ?? 'I';
-    }
-
-    private function mapTipeSurat($input) {
-        $input = strtolower($input);
-        if (str_contains($input, 'hutang')) return 'surat_hutang';
-        if (str_contains($input, 'konfirmasi') || str_contains($input, 'verifikasi')) return 'konfirmasi_outstanding';
-        if (str_contains($input, 'isolir')) return 'surat_isolir';
-        if (str_contains($input, 'pencabutan')) return 'surat_pencabutan';
-        return 'peringatan'; 
     }
 }

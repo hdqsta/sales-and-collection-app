@@ -544,28 +544,19 @@ export default function CollectionMonitoring({ invoices, filters }) {
                                             <option value="" disabled>
                                                 Pilih Tipe Surat...
                                             </option>
-                                            <option value="Verifikasi User">
-                                                Verifikasi User
+                                            <option value="peringatan">
+                                                Surat Peringatan
                                             </option>
-                                            <option value="Surat Peringatan 1">
-                                                Surat Peringatan 1
+                                            <option value="konfirmasi_outstanding">
+                                                Surat Konfirmasi Outstanding
                                             </option>
-                                            <option value="Surat Peringatan 2">
-                                                Surat Peringatan 2
-                                            </option>
-                                            <option value="Surat Peringatan 3">
-                                                Surat Peringatan 3
-                                            </option>
-                                            <option value="Surat Isolir">
-                                                Surat Isolir
-                                            </option>
-                                            <option value="Surat Pencabutan">
-                                                Surat Pencabutan
+                                            <option value="surat_hutang">
+                                                Surat Pengakuan Hutang
                                             </option>
                                         </select>
                                         {errors.tipe_surat && (
                                             <p className="text-red-500 text-xs mt-1">
-                                                Tipe surat wajib dipilih.
+                                                {errors.tipe_surat}
                                             </p>
                                         )}
                                     </div>
@@ -599,6 +590,11 @@ export default function CollectionMonitoring({ invoices, filters }) {
                                                 }
                                             />
                                         </div>
+                                        {(errors.periode_mulai || errors.periode_akhir) && (
+                                            <p className="text-red-500 text-xs mt-1">
+                                                {errors.periode_mulai || errors.periode_akhir}
+                                            </p>
+                                        )}
                                     </div>
 
                                     {/* Jatuh Tempo */}
@@ -617,6 +613,11 @@ export default function CollectionMonitoring({ invoices, filters }) {
                                                 )
                                             }
                                         />
+                                        {errors.jatuh_tempo_surat && (
+                                            <p className="text-red-500 text-xs mt-1">
+                                                {errors.jatuh_tempo_surat}
+                                            </p>
+                                        )}
                                     </div>
 
                                     {/* Catatan */}

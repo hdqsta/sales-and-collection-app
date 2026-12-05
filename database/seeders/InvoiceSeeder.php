@@ -105,7 +105,8 @@ class InvoiceSeeder extends Seeder
                         'surat_peringatan' => 'Belum ada pembayaran setelah jatuh tempo, surat peringatan dikirim ke PIC.',
                         'isolir' => 'Tidak ada respons setelah dua kali dihubungi, layanan diisolir sementara.',
                     ][$status],
-                    'target_cash_in' => now()->addDays(rand(3, 30))->toDateString(),
+                    // Tiap follow-up ketiga targetnya sudah lewat, supaya antrian admin di dashboard tidak kosong.
+                    'target_cash_in' => now()->addDays(count($followUps) % 3 === 0 ? -rand(1, 6) : rand(3, 21))->toDateString(),
                     'status_follow_up' => 'sudah',
                     'created_at' => now()->subDays(rand(1, 5)),
                     'updated_at' => now(),

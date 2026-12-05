@@ -47,6 +47,21 @@ class FollowUpTest extends TestCase
             ->assertSee($invoice->invoice_id);
     }
 
+    public function test_paid_invoice_cannot_be_followed_up(): void
+    {
+        $invoice = Invoice::firstOrFail();
+        $invoice->update(['status_pembayaran' => 'paid']);
+        $before = FollowUp::where('invoice_id', $invoice->invoice_id)->count();
+
+        $this->actingAs($this->sales())->post('/sales/follow-up', [
+            'invoice_id' => $invoice->invoice_id,
+            'status_progress' => 'verifikasi_user',
+            'target_cash_in' => now()->addWeek()->toDateString(),
+        ])->assertSessionHas('error');
+
+        $this->assertSame($before, FollowUp::where('invoice_id', $invoice->invoice_id)->count());
+    }
+
     public function test_target_cash_in_is_required_and_cannot_be_in_the_past(): void
     {
         $invoice = $this->invoiceWithoutFollowUp();

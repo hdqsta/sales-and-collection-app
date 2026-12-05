@@ -6,13 +6,13 @@ import { useLanguage } from "@/Contexts/LanguageContext";
 // Satu gaya untuk semua halaman; acuan visual = Dashboard.
 
 export const inputClass =
-    "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition disabled:bg-slate-50 disabled:text-slate-500";
+    "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-colors disabled:bg-slate-50 disabled:text-slate-500";
 
 export const labelClass =
-    "block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5";
+    "block text-sm font-semibold text-slate-600 mb-1.5";
 
 export const thClass =
-    "px-6 py-3.5 text-left text-[11px] font-black uppercase tracking-wider text-slate-500";
+    "px-6 py-3 text-left text-xs font-semibold text-slate-500";
 
 export const tdClass = "px-6 py-4 text-sm text-slate-700";
 
@@ -64,29 +64,21 @@ export function Card({ className = "", children, ...props }) {
 }
 
 const statTones = {
-    blue: "bg-blue-50 text-blue-600",
-    green: "bg-emerald-50 text-emerald-600",
-    amber: "bg-amber-50 text-amber-600",
-    red: "bg-red-50 text-red-600",
-    purple: "bg-violet-50 text-violet-600",
-    slate: "bg-slate-50 text-slate-500",
+    blue: "bg-blue-500",
+    green: "bg-emerald-500",
+    amber: "bg-amber-500",
+    red: "bg-red-500",
+    purple: "bg-violet-500",
+    slate: "bg-slate-400",
 };
 
-// icon = atribut "d" path SVG 24x24 (heroicons outline).
-export function StatCard({ label, value, hint, icon, tone = "blue" }) {
+// tone = warna penanda kecil di samping label (tanpa kotak ikon).
+export function StatCard({ label, value, hint, tone = "blue" }) {
     return (
         <Card className="p-6">
             <div className="mb-4 flex items-center justify-between">
-                <span className="text-xs font-bold uppercase tracking-wider text-slate-400">
-                    {label}
-                </span>
-                {icon && (
-                    <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${statTones[tone]}`}>
-                        <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
-                            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d={icon} />
-                        </svg>
-                    </div>
-                )}
+                <span className="text-sm font-semibold text-slate-500">{label}</span>
+                <span className={`h-2.5 w-2.5 rounded-full ${statTones[tone]}`} aria-hidden="true" />
             </div>
             <p className="text-3xl font-black leading-none text-slate-900">{value}</p>
             {hint && <p className="mt-2 text-xs font-semibold text-slate-400">{hint}</p>}
@@ -95,12 +87,12 @@ export function StatCard({ label, value, hint, icon, tone = "blue" }) {
 }
 
 const buttonVariants = {
-    primary: "bg-blue-600 text-white hover:bg-blue-700 shadow-sm",
+    primary: "bg-blue-600 text-white hover:bg-blue-700 active:bg-blue-800 shadow-sm",
     secondary:
-        "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50",
-    success: "bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm",
-    danger: "bg-red-600 text-white hover:bg-red-700 shadow-sm",
-    ghost: "text-slate-600 hover:bg-slate-100",
+        "bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 active:bg-slate-100",
+    success: "bg-emerald-600 text-white hover:bg-emerald-700 active:bg-emerald-800 shadow-sm",
+    danger: "bg-red-600 text-white hover:bg-red-700 active:bg-red-800 shadow-sm",
+    ghost: "text-slate-600 hover:bg-slate-100 active:bg-slate-200",
 };
 
 const buttonSizes = {
@@ -109,7 +101,7 @@ const buttonSizes = {
 };
 
 export function buttonClass(variant = "primary", size = "md") {
-    return `inline-flex items-center justify-center gap-2 rounded-xl font-bold transition disabled:cursor-not-allowed disabled:opacity-60 ${buttonVariants[variant]} ${buttonSizes[size]}`;
+    return `inline-flex items-center justify-center gap-2 rounded-xl font-bold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-500 disabled:cursor-not-allowed disabled:opacity-60 ${buttonVariants[variant]} ${buttonSizes[size]}`;
 }
 
 export function Button({ variant, size, className = "", type = "button", ...props }) {
@@ -187,8 +179,8 @@ export function Pagination({ links }) {
     if (!links || links.length <= 3) return null;
 
     const label = (link, i) => {
-        if (i === 0) return "‹ " + t("prev");
-        if (i === links.length - 1) return t("next") + " ›";
+        if (i === 0) return t("prev");
+        if (i === links.length - 1) return t("next");
         return link.label;
     };
 
@@ -200,7 +192,7 @@ export function Pagination({ links }) {
                         key={i}
                         href={link.url}
                         preserveScroll
-                        className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition ${
+                        className={`rounded-lg px-3 py-1.5 text-sm font-semibold transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 ${
                             link.active
                                 ? "bg-blue-600 text-white"
                                 : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
@@ -233,7 +225,7 @@ export function Modal({ open, onClose, title, children, footer, maxWidth = "max-
 
     return (
         <div
-            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/50 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/60 p-4"
             onClick={onClose}
         >
             <div
@@ -249,7 +241,7 @@ export function Modal({ open, onClose, title, children, footer, maxWidth = "max-
                         type="button"
                         onClick={onClose}
                         aria-label="Close"
-                        className="rounded-lg p-1.5 text-slate-400 transition hover:bg-slate-100 hover:text-slate-700"
+                        className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-slate-100 hover:text-slate-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500"
                     >
                         <svg className="h-5 w-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />

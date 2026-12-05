@@ -252,4 +252,7 @@ export default {
     new_password_title: "Set a New Password",
     new_password: "New password",
     save_password: "Save Password",
+
+    // Polish
+    to: "to",
 };

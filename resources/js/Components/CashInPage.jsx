@@ -59,13 +59,13 @@ export default function CashInPage({ invoices, filters, stats, isAdmin = false }
             <div className="mb-6 grid grid-cols-1 gap-6 md:grid-cols-3">
                 <StatCard label={t("total_bill")} value={compact(stats.total_cash_in)}
                     hint={t("n_invoices", { n: stats.pending_count + stats.confirmed_count })} tone="blue"
-                    icon="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                    />
                 <StatCard label={t("pending")} value={compact(stats.pending_amount)}
                     hint={t("n_invoices", { n: stats.pending_count })} tone="amber"
-                    icon="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    />
                 <StatCard label={t("confirmed")} value={compact(stats.confirmed_amount)}
                     hint={t("n_invoices", { n: stats.confirmed_count })} tone="green"
-                    icon="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    />
             </div>
 
             <Card>
@@ -128,7 +128,7 @@ export default function CashInPage({ invoices, filters, stats, isAdmin = false }
                                                     </Button>
                                                 </div>
                                             ) : (
-                                                <span className="text-slate-300">—</span>
+                                                <span className="text-slate-300">-</span>
                                             )}
                                         </td>
                                     )}

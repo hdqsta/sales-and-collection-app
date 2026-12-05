@@ -40,7 +40,7 @@ export default function Invoice({ invoices, filters }) {
                     <Field label={t("invoice_period")} className="md:col-span-4">
                         <div className="flex items-center gap-2">
                             <input type="date" aria-label={t("start_date")} className={inputClass} value={data.start_date} onChange={(e) => setData("start_date", e.target.value)} />
-                            <span className="text-slate-400">–</span>
+                            <span className="text-sm text-slate-400">{t("to")}</span>
                             <input type="date" aria-label={t("end_date")} className={inputClass} value={data.end_date} onChange={(e) => setData("end_date", e.target.value)} />
                         </div>
                     </Field>

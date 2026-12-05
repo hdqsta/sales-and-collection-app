@@ -252,4 +252,7 @@ export default {
     new_password_title: "Buat Password Baru",
     new_password: "Password baru",
     save_password: "Simpan Password",
+
+    // Polish
+    to: "s.d.",
 };

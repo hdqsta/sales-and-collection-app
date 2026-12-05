@@ -34,7 +34,7 @@ export default function ResetPassword({ token, email }) {
                     {processing ? t("saving") : t("save_password")}
                 </button>
                 <p className="text-center text-sm">
-                    <Link href="/" className="font-semibold text-blue-600 hover:text-blue-700">{t("back_to_login")}</Link>
+                    <Link href="/" className="rounded font-semibold text-blue-600 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500">{t("back_to_login")}</Link>
                 </p>
             </form>
         </AuthLayout>

@@ -1,3 +1,29 @@
+/* Hallmark · checked: 2026-12-05 · genre: modern-minimal (inferred) · shape: app screen
+ * floor: fixed 10 10a 19 27 33 48 67 (also focus-visible on every control) · reflex: 26b fixed
+ * warn: 11 29 fixed · 74 dismissed: Tailwind slate/blue palette is the project's system, centralised in Components/UI.jsx
+ * structural: printed (42 sidebar does not collapse under 60rem; dashboard opens on a greeting, not the invoice queue)
+ * built: the project · redesign: polish
+ */
+/* Hallmark · dismissed 74 · the Tailwind slate and blue palette is this project's system, kept in Components/UI.jsx and the shell tokens */
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+:root {
+    /* Shell (sidebar, login panel) and brand, used through Tailwind: bg-shell, text-brand, ... */
+    --color-shell: #0f172a;
+    --color-shell-deep: #0b0f19;
+    --color-canvas: #f8fafc;
+    --color-brand: #00adef;
+    --color-brand-deep: #025970;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

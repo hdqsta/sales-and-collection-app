@@ -32,7 +32,7 @@ export default function Login() {
                         <input type="checkbox" className="h-4 w-4 rounded border-slate-300 text-blue-600 focus:ring-blue-500" checked={data.remember} onChange={(e) => setData("remember", e.target.checked)} />
                         {t("remember_me")}
                     </label>
-                    <Link href="/forgot-password" className="font-semibold text-blue-600 hover:text-blue-700">
+                    <Link href="/forgot-password" className="rounded font-semibold text-blue-600 hover:text-blue-700 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500">
                         {t("forgot_password")}
                     </Link>
                 </div>

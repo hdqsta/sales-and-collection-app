@@ -144,7 +144,7 @@ export default function DataMaster({ invoices, filters, columns, required }) {
                     <Field label={t("upload_date")}>
                         <div className="flex items-center gap-2">
                             <input type="date" aria-label={t("start_date")} className={inputClass} value={search.data.start_date} onChange={(e) => search.setData("start_date", e.target.value)} />
-                            <span className="text-slate-400">–</span>
+                            <span className="text-sm text-slate-400">{t("to")}</span>
                             <input type="date" aria-label={t("end_date")} className={inputClass} value={search.data.end_date} onChange={(e) => search.setData("end_date", e.target.value)} />
                         </div>
                     </Field>

@@ -7,7 +7,7 @@ import { PageHeader, Card, Pagination, EmptyState, Button, inputClass } from "@/
 function Detail({ label, value, wide = false }) {
     return (
         <div className={wide ? "md:col-span-3" : ""}>
-            <p className="mb-1 text-xs font-bold uppercase tracking-wider text-slate-400">{label}</p>
+            <p className="mb-1 text-sm text-slate-500">{label}</p>
             <p className="text-sm font-medium text-slate-800">{value || "-"}</p>
         </div>
     );
@@ -51,7 +51,7 @@ export default function CustomerIndex({ customers, filters }) {
                                 type="button"
                                 aria-expanded={open}
                                 onClick={() => setExpandedId(open ? null : cust.customer_id)}
-                                className="flex w-full items-center justify-between gap-4 p-4 text-left transition hover:bg-slate-50"
+                                className="flex w-full items-center justify-between gap-4 p-4 text-left transition-colors hover:bg-slate-50 focus-visible:outline focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-blue-500"
                             >
                                 <div className="flex items-center gap-4">
                                     <div className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl bg-blue-50 text-blue-600">
@@ -63,11 +63,11 @@ export default function CustomerIndex({ customers, filters }) {
                                         <p className="text-sm font-bold text-slate-900">{cust.nama_pelanggan}</p>
                                         <p className="mt-0.5 text-xs text-slate-500">
                                             {cust.customer_id}
-                                            {cust.nomor_kontrak && ` · ${cust.nomor_kontrak}`}
+                                            {cust.nomor_kontrak && <span className="ml-3">{t("contract_no")} {cust.nomor_kontrak}</span>}
                                         </p>
                                     </div>
                                 </div>
-                                <svg className={`h-5 w-5 text-slate-400 transition-transform ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+                                <svg className={`h-5 w-5 text-slate-400 transition-transform motion-reduce:transition-none ${open ? "rotate-180" : ""}`} fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
                                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
                                 </svg>
                             </button>

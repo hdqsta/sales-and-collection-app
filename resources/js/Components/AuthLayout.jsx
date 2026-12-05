@@ -11,10 +11,10 @@ export default function AuthLayout({ title, heading, subtitle, children }) {
         <div className="flex min-h-screen bg-white font-sans antialiased">
             <Head title={title} />
 
-            <aside className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-[#0f172a] p-12 text-white lg:flex">
+            <aside className="relative hidden w-1/2 flex-col justify-between overflow-hidden bg-shell p-12 text-white lg:flex">
                 <div className="flex items-center gap-3">
                     <img src="/images/pln-kuning.png" alt="" className="h-11 w-11 rounded-lg" />
-                    <span className="text-sm font-semibold text-slate-300">PLN Icon Plus · SBU Regional Sumbagsel</span>
+                    <span className="text-sm font-semibold text-slate-300">PLN Icon Plus, SBU Regional Sumbagsel</span>
                 </div>
                 <div className="max-w-md">
                     <h1 className="text-4xl font-black leading-tight tracking-tight">{t("auth_tagline")}</h1>
@@ -32,9 +32,9 @@ export default function AuthLayout({ title, heading, subtitle, children }) {
                                 type="button"
                                 onClick={() => setLang(code)}
                                 aria-pressed={lang === code}
-                                className={`rounded-lg px-3 py-1.5 uppercase transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 ${lang === code ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
+                                className={`rounded-lg px-3 py-1.5 transition-colors active:bg-slate-200 disabled:opacity-50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 ${lang === code ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}
                             >
-                                {code}
+                                {code.toUpperCase()}
                             </button>
                         ))}
                     </div>

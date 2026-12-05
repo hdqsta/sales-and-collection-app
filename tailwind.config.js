@@ -7,6 +7,13 @@ export default {
     ],
     theme: {
         extend: {
+            colors: {
+                shell: "var(--color-shell)",
+                "shell-deep": "var(--color-shell-deep)",
+                canvas: "var(--color-canvas)",
+                brand: "var(--color-brand)",
+                "brand-deep": "var(--color-brand-deep)",
+            },
             fontFamily: {
                 sans: ['Inter', 'sans-serif'],
                 inter: ['Inter', 'sans-serif'],

@@ -176,4 +176,30 @@ export default {
     pic_name: "PIC Name",
     pic_phone: "PIC Phone",
     no_customers: "No customers found.",
+
+    // Collection letters
+    letters_sub: "Collection letters that have been issued",
+    letter_type: "Letter Type",
+    all_letters: "All Letters",
+    letter_peringatan: "Warning Letter",
+    letter_konfirmasi_outstanding: "Outstanding Confirmation",
+    letter_surat_hutang: "Debt Acknowledgement",
+    search_letter: "Customer name / letter no...",
+    letter_no: "Letter No.",
+    bill_amount: "Bill Amount",
+    created_at: "Created",
+    view: "View",
+    no_letters: "No letters issued yet.",
+
+    // Collection monitoring
+    monitoring_collection_sub: "Track invoice aging and issue collection letters",
+    invoice_period: "Invoice Period",
+    search_customer_short: "Customer name / ID...",
+    n_days_overdue: "{n} days overdue",
+    due: "Due",
+    done: "Done",
+    create_letter: "Create Letter",
+    choose_letter_type: "Choose a letter type...",
+    billing_period: "Billing Period",
+    payment_due: "Payment Due Date",
 };

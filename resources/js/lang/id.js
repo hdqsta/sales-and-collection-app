@@ -176,4 +176,30 @@ export default {
     pic_name: "Nama PIC",
     pic_phone: "Telepon PIC",
     no_customers: "Pelanggan tidak ditemukan.",
+
+    // Collection letters
+    letters_sub: "Surat penagihan yang sudah diterbitkan",
+    letter_type: "Jenis Surat",
+    all_letters: "Semua Surat",
+    letter_peringatan: "Surat Peringatan",
+    letter_konfirmasi_outstanding: "Konfirmasi Outstanding",
+    letter_surat_hutang: "Pengakuan Hutang",
+    search_letter: "Nama pelanggan / no. surat...",
+    letter_no: "No. Surat",
+    bill_amount: "Nilai Tagihan",
+    created_at: "Dibuat",
+    view: "Lihat",
+    no_letters: "Belum ada surat yang dibuat.",
+
+    // Collection monitoring
+    monitoring_collection_sub: "Pantau aging invoice dan terbitkan surat penagihan",
+    invoice_period: "Periode Invoice",
+    search_customer_short: "Nama / ID pelanggan...",
+    n_days_overdue: "{n} hari lewat jatuh tempo",
+    due: "Jatuh tempo",
+    done: "Selesai",
+    create_letter: "Buat Surat",
+    choose_letter_type: "Pilih jenis surat...",
+    billing_period: "Periode Tagihan",
+    payment_due: "Jatuh Tempo Pembayaran",
 };

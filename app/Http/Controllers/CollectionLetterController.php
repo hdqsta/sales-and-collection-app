@@ -41,4 +41,12 @@ class CollectionLetterController extends Controller
             'filters' => $request->only(['search', 'tipe_surat', 'start_date', 'end_date']),
         ]);
     }
+
+    // Halaman cetak surat (browser print / "Save as PDF")
+    public function print(CollectionLetter $letter)
+    {
+        $letter->load(['invoice.customer', 'invoice.masterData']);
+
+        return view('print.letter', ['letter' => $letter]);
+    }
 }

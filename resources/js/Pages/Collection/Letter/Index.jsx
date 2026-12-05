@@ -19,11 +19,8 @@ export default function LetterIndex({ letters, filters }) {
     // Helper: Format Tipe Surat (Enum DB -> Tampilan)
     const formatTipeSurat = (type) => {
         if (type === "peringatan") return "Surat Peringatan";
-        if (type === "konfirmasi_outstanding") return "Surat Outstanding";
-        if (type === "surat_hutang") return "Surat Hutang";
-        // TAMBAHAN BARU
-        if (type === "surat_isolir") return "Surat Isolir";
-        if (type === "surat_pencabutan") return "Surat Pencabutan";
+        if (type === "konfirmasi_outstanding") return "Konfirmasi Outstanding";
+        if (type === "surat_hutang") return "Pengakuan Hutang";
         return type;
     };
     // Helper: Warna Badge Tipe Surat (Sesuai Gambar)
@@ -215,7 +212,14 @@ export default function LetterIndex({ letters, filters }) {
                                         <td className="px-6 py-4 text-center">
                                             <div className="flex items-center justify-center gap-3">
                                                 {/* View Icon */}
-                                                <button className="text-blue-500 hover:text-blue-700">
+                                                <a
+                                                    href={`/collection/letters/${letter.letter_id}/print`}
+                                                    target="_blank"
+                                                    rel="noopener"
+                                                    className="text-blue-500 hover:text-blue-700"
+                                                    title="Lihat Surat"
+                                                    aria-label={`Lihat surat ${letter.no_surat}`}
+                                                >
                                                     <svg
                                                         className="w-5 h-5"
                                                         fill="none"
@@ -235,9 +239,16 @@ export default function LetterIndex({ letters, filters }) {
                                                             d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
                                                         ></path>
                                                     </svg>
-                                                </button>
+                                                </a>
                                                 {/* Download Icon */}
-                                                <button className="text-green-500 hover:text-green-700">
+                                                <a
+                                                    href={`/collection/letters/${letter.letter_id}/print?print=1`}
+                                                    target="_blank"
+                                                    rel="noopener"
+                                                    className="text-green-500 hover:text-green-700"
+                                                    title="Cetak / Simpan PDF"
+                                                    aria-label={`Cetak surat ${letter.no_surat}`}
+                                                >
                                                     <svg
                                                         className="w-5 h-5"
                                                         fill="none"
@@ -251,7 +262,7 @@ export default function LetterIndex({ letters, filters }) {
                                                             d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
                                                         ></path>
                                                     </svg>
-                                                </button>
+                                                </a>
                                             </div>
                                         </td>
                                     </tr>

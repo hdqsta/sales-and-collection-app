@@ -54,6 +54,10 @@ Route::middleware(['auth', 'verified'])->group(function () {
 Route::get('/collection/letters', [CollectionLetterController::class, 'index'])
     ->middleware('role:collection_staff,administrator')
     ->name('collection.letters.index');
+
+Route::get('/collection/letters/{letter}/print', [CollectionLetterController::class, 'print'])
+    ->middleware('role:collection_staff,administrator')
+    ->name('collection.letters.print');
     // =================================================================
     // C. USER MANAGEMENT (KHUSUS ADMIN)
     // =================================================================

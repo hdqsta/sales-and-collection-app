@@ -6,6 +6,7 @@ use App\Models\User;
 use App\Models\Customer;
 use App\Models\MasterData; // Tambahkan ini
 use App\Models\Invoice;
+use App\Models\CollectionLetter;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
 
@@ -109,5 +110,27 @@ class DatabaseSeeder extends Seeder
         }
 
         $this->call([UserTambahanSeeder::class, InvoiceSeeder::class]);
+
+        // 5. Contoh surat penagihan (satu per jenis) untuk invoice yang sudah lewat jatuh tempo
+        $overdue = Invoice::where('status_pembayaran', 'unpaid')
+            ->where('tanggal_jatuh_tempo', '<', now())
+            ->orderBy('tanggal_jatuh_tempo')
+            ->take(count(CollectionLetter::TYPES))
+            ->get();
+
+        foreach ($overdue->values() as $i => $inv) {
+            CollectionLetter::create([
+                'letter_id' => 'LET-DEMO-'.($i + 1),
+                'no_surat' => CollectionLetter::nextNumber(),
+                'invoice_id' => $inv->invoice_id,
+                'tipe_surat' => array_keys(CollectionLetter::TYPES)[$i],
+                'tanggal_surat' => now(),
+                'periode_tagihan' => $inv->periode_tagihan,
+                'nilai_tagihan' => $inv->total_tagihan,
+                'tanggal_jatuh_tempo' => now()->addDays(14),
+                'aging_category' => is_numeric($inv->aging_category) ? $inv->aging_category : 0,
+                'created_by' => 'COL001',
+            ]);
+        }
     }
 }

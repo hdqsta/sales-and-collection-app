@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Invoice;
+use App\Models\FollowUp;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -26,11 +27,26 @@ class DashboardController extends Controller
             ? round(($totalLunas / $totalNominal) * 100) 
             : 0;
 
+        // 4. Aktivitas Tindakan Terakhir (Recent Follow Ups)
+        $recentActivities = FollowUp::with(['invoice.customer', 'salesStaff'])
+            ->orderBy('created_at', 'desc')
+            ->take(5)
+            ->get();
+
+        // 5. Tagihan Jatuh Tempo Terdekat (Upcoming Due Invoices)
+        $upcomingDueInvoices = Invoice::with('customer')
+            ->where('status_pembayaran', 'unpaid')
+            ->orderBy('tanggal_jatuh_tempo', 'asc')
+            ->take(5)
+            ->get();
+
         return Inertia::render('Dashboard', [
             'statistik' => [
                 'tagihan_aktif' => $tagihanAktif,
                 'perlu_follow_up' => $perluFollowUp,
-                'persentase_tercapai' => $persentase
+                'persentase_tercapai' => $persentase,
+                'recent_activities' => $recentActivities,
+                'upcoming_due_invoices' => $upcomingDueInvoices
             ]
         ]);
     }

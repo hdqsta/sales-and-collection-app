@@ -1,7 +1,8 @@
-import React from "react"; // <--- BARIS INI WAJIB DITAMBAHKAN
+import React from "react"; 
 import { createRoot } from "react-dom/client";
 import { createInertiaApp } from "@inertiajs/react";
 import { resolvePageComponent } from "laravel-vite-plugin/inertia-helpers";
+import { LanguageProvider } from "@/Contexts/LanguageContext";
 import "./bootstrap";
 import "../css/app.css";
 
@@ -16,7 +17,11 @@ createInertiaApp({
         ),
     setup({ el, App, props }) {
         const root = createRoot(el);
-        root.render(<App {...props} />);
+        root.render(
+            <LanguageProvider>
+                <App {...props} />
+            </LanguageProvider>
+        );
     },
     progress: {
         color: "#4B5563",

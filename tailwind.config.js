@@ -6,7 +6,12 @@ export default {
         "./resources/**/*.jsx", // <--- Pastikan ini ada untuk React
     ],
     theme: {
-        extend: {},
+        extend: {
+            fontFamily: {
+                sans: ['Inter', 'sans-serif'],
+                inter: ['Inter', 'sans-serif'],
+            },
+        },
     },
     plugins: [],
 };

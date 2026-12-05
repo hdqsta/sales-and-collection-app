@@ -255,4 +255,19 @@ export default {
 
     // Polish
     to: "to",
+
+    // Dashboard queue
+    queue_title_sales_staff: "Needs a follow-up",
+    queue_title_collection_staff: "Needs a collection letter",
+    queue_title_administrator: "Payments to check",
+    queue_sub_sales_staff: "Unpaid invoices nobody has followed up yet, most overdue first.",
+    queue_sub_collection_staff: "Overdue invoices that have no letter yet.",
+    queue_sub_administrator: "The target cash-in date has arrived but the invoice isn't confirmed paid.",
+    n_invoices_waiting: "invoices waiting",
+    see_all: "See all",
+    why: "Why",
+    check_payment: "Check payment",
+    queue_reason_target: "Target cash-in {date}",
+    queue_reason_due: "Due {date}",
+    queue_empty: "Nothing waiting. The queue is clear.",
 };

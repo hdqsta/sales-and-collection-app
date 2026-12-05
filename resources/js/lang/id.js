@@ -255,4 +255,19 @@ export default {
 
     // Polish
     to: "s.d.",
+
+    // Dashboard queue
+    queue_title_sales_staff: "Perlu di-follow-up",
+    queue_title_collection_staff: "Perlu surat penagihan",
+    queue_title_administrator: "Pembayaran untuk dicek",
+    queue_sub_sales_staff: "Tagihan belum lunas yang belum pernah di-follow-up, paling lama lewat jatuh tempo di atas.",
+    queue_sub_collection_staff: "Tagihan lewat jatuh tempo yang belum punya surat.",
+    queue_sub_administrator: "Target cash-in sudah tiba tapi tagihan belum dikonfirmasi lunas.",
+    n_invoices_waiting: "invoice menunggu",
+    see_all: "Lihat semua",
+    why: "Alasan",
+    check_payment: "Cek pembayaran",
+    queue_reason_target: "Target cash-in {date}",
+    queue_reason_due: "Jatuh tempo {date}",
+    queue_empty: "Tidak ada yang menunggu. Antrian kosong.",
 };

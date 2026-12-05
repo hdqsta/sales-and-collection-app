@@ -35,6 +35,11 @@ class Invoice extends Model
         return $this->belongsTo(MasterData::class, 'master_data_id', 'master_data_id');
     }
 
+    public function collectionLetters()
+    {
+        return $this->hasMany(CollectionLetter::class, 'invoice_id', 'invoice_id');
+    }
+
     public function latestFollowUp()
     {
         return $this->hasOne(FollowUp::class, 'invoice_id', 'invoice_id')->latestOfMany('created_at');

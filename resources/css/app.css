@@ -1,7 +1,7 @@
 /* Hallmark · checked: 2026-12-05 · genre: modern-minimal (inferred) · shape: app screen
  * floor: fixed 10 10a 19 27 33 48 67 (also focus-visible on every control) · reflex: 26b fixed
  * warn: 11 29 fixed · 74 dismissed: Tailwind slate/blue palette is the project's system, centralised in Components/UI.jsx
- * structural: printed (42 sidebar does not collapse under 60rem; dashboard opens on a greeting, not the invoice queue)
+ * structural: dashboard now opens on the role's work queue (signature) · printed: 42 sidebar does not collapse under 60rem
  * built: the project · redesign: polish
  */
 /* Hallmark · dismissed 74 · the Tailwind slate and blue palette is this project's system, kept in Components/UI.jsx and the shell tokens */

@@ -86,7 +86,7 @@ All customers, contract numbers, bank accounts and signatures in the demo data a
 
 ## Data Model
 
-Main tables and their key columns. IDs are business identifiers (strings) taken from the source data rather than auto-increment numbers.
+Main tables and their key columns. IDs are business identifiers (strings) taken from the source data rather than auto-increment numbers. Every relationship below is a database foreign key, so records that are still referenced can't be deleted (a user with activity history is deactivated instead).
 
 ```mermaid
 erDiagram
@@ -224,4 +224,3 @@ tests/Feature/                                       Feature tests
 - No integration with the company's CRM or WhatsApp; data comes in through the Data Master upload.
 - PDFs come from the browser's print dialog rather than server-side generation.
 - Server-side messages are always in Indonesian; the ID/EN switch only changes the interface text.
-- Relationships between tables are enforced in the application (Eloquent), not by database foreign-key constraints.

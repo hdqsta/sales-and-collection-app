@@ -78,13 +78,24 @@ class UserManagementTest extends TestCase
     public function test_admin_can_delete_other_user_but_not_self(): void
     {
         $admin = $this->admin();
-        $target = User::where('username', 'sales3')->firstOrFail();
+        $this->actingAs($admin)->post('/users', $this->validPayload());
 
-        $this->actingAs($admin)->delete("/users/{$target->user_id}")->assertRedirect('/users');
-        $this->assertNull(User::find($target->user_id));
+        $this->actingAs($admin)->delete('/users/SAL099')->assertRedirect('/users');
+        $this->assertNull(User::find('SAL099'));
 
         $this->actingAs($admin)->delete("/users/{$admin->user_id}")->assertSessionHasErrors('error');
         $this->assertNotNull(User::find($admin->user_id));
+    }
+
+    public function test_user_with_activity_history_cannot_be_deleted(): void
+    {
+        $collection = User::where('username', 'collection')->firstOrFail();
+        $this->assertTrue(\App\Models\CollectionLetter::where('created_by', $collection->user_id)->exists());
+
+        $this->actingAs($this->admin())->delete("/users/{$collection->user_id}")
+            ->assertSessionHasErrors('error');
+
+        $this->assertNotNull(User::find($collection->user_id));
     }
 
     public function test_non_admin_cannot_manage_users(): void

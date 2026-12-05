@@ -76,6 +76,10 @@ Route::get('/collection/letters', [CollectionLetterController::class, 'index'])
         ->middleware('role:sales_staff')
         ->name('sales.invoice');
 
+    Route::get('/sales/invoice/{invoice}/print', [InvoiceController::class, 'print'])
+        ->middleware('role:sales_staff')
+        ->name('sales.invoice.print');
+
     // 3. Telecollection (Sales)
     Route::get('/sales/telecollection', [TelecollectionController::class, 'index'])
         ->middleware('role:sales_staff')

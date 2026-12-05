@@ -26,18 +26,7 @@ export default function Invoice({ invoices, filters }) {
         router.get("/sales/invoice", {}, { preserveState: false });
     };
 
-    // --- LOGIKA DUMMY PDF ---
-    const handleDownloadPdf = (invoiceId) => {
-        const content = `DUMMY INVOICE\n\nInvoice ID: ${invoiceId}\nDate: ${new Date().toISOString()}\n\nIni adalah file simulasi PDF.`;
-        const blob = new Blob([content], { type: "application/pdf" });
-        const url = window.URL.createObjectURL(blob);
-        const link = document.createElement("a");
-        link.href = url;
-        link.setAttribute("download", `Invoice-${invoiceId}.txt`);
-        document.body.appendChild(link);
-        link.click();
-        link.remove();
-    };
+    const printUrl = (invoiceId) => `/sales/invoice/${invoiceId}/print`;
 
     // Helper Status Badge
     const getStatusBadge = (status) => {
@@ -298,9 +287,13 @@ export default function Invoice({ invoices, filters }) {
                                             </td>
                                             <td className="px-6 py-4 text-center">
                                                 <div className="flex justify-center gap-2">
-                                                    <button
+                                                    <a
+                                                        href={printUrl(invoice.invoice_id)}
+                                                        target="_blank"
+                                                        rel="noopener"
                                                         className="text-blue-500 hover:text-blue-700"
-                                                        title="Lihat"
+                                                        title="Lihat Invoice"
+                                                        aria-label={`Lihat invoice ${invoice.invoice_id}`}
                                                     >
                                                         <svg
                                                             className="w-5 h-5"
@@ -321,15 +314,14 @@ export default function Invoice({ invoices, filters }) {
                                                                 d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
                                                             ></path>
                                                         </svg>
-                                                    </button>
-                                                    <button
-                                                        onClick={() =>
-                                                            handleDownloadPdf(
-                                                                invoice.invoice_id
-                                                            )
-                                                        }
+                                                    </a>
+                                                    <a
+                                                        href={`${printUrl(invoice.invoice_id)}?print=1`}
+                                                        target="_blank"
+                                                        rel="noopener"
                                                         className="text-green-500 hover:text-green-700"
-                                                        title="Download Invoice"
+                                                        title="Cetak / Simpan PDF"
+                                                        aria-label={`Cetak invoice ${invoice.invoice_id}`}
                                                     >
                                                         <svg
                                                             className="w-5 h-5"
@@ -344,7 +336,7 @@ export default function Invoice({ invoices, filters }) {
                                                                 d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
                                                             ></path>
                                                         </svg>
-                                                    </button>
+                                                    </a>
                                                 </div>
                                             </td>
                                         </tr>

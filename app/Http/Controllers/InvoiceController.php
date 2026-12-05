@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Invoice;
+use App\Support\Terbilang;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 
@@ -46,6 +47,30 @@ class InvoiceController extends Controller
         return Inertia::render('Sales/Invoice', [
             'invoices' => $invoices,
             'filters' => $request->only(['search', 'status', 'start_date', 'end_date']),
+        ]);
+    }
+
+    // Halaman cetak invoice (browser print / "Save as PDF")
+    public function print(Invoice $invoice)
+    {
+        $invoice->load(['customer', 'masterData', 'latestFollowUp']);
+
+        // total_tagihan = total akhir; uraikan mundur jadi harga jual + PPN + materai
+        // (PPN 12% x DPP nilai lain 11/12 = 11% efektif, materai Rp10.000 di atas Rp5 juta).
+        $total = (int) round($invoice->total_tagihan);
+        $materai = $total > 5_000_000 ? 10_000 : 0;
+        $hargaJual = (int) round(($total - $materai) / 1.11);
+
+        return view('print.invoice', [
+            'invoice' => $invoice,
+            'rincian' => [
+                'harga_jual' => $hargaJual,
+                'dpp' => (int) round($hargaJual * 11 / 12),
+                'ppn' => $total - $materai - $hargaJual,
+                'materai' => $materai,
+                'total' => $total,
+            ],
+            'terbilang' => Terbilang::rupiah($total),
         ]);
     }
 }

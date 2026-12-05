@@ -71,11 +71,14 @@ Route::get('/collection/letters', [CollectionLetterController::class, 'index'])
     // 1. Customer Information (Semua Role)
     Route::get('/customer-info', [CustomerController::class, 'index'])->name('customer.index');
 
-    // 2. Invoice (Sales & Collection & Admin)
-    Route::get('/sales/invoice', [InvoiceController::class, 'index'])->name('sales.invoice');
+    // 2. Invoice (Sales)
+    Route::get('/sales/invoice', [InvoiceController::class, 'index'])
+        ->middleware('role:sales_staff')
+        ->name('sales.invoice');
 
-    // 3. Telecollection (Sales & Admin)
+    // 3. Telecollection (Sales)
     Route::get('/sales/telecollection', [TelecollectionController::class, 'index'])
+        ->middleware('role:sales_staff')
         ->name('sales.telecollection');
 
     // 4. Cash In (Admin & Sales & Collection)

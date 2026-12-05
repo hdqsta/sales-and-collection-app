@@ -37,10 +37,22 @@ class PageAccessTest extends TestCase
         $this->get('/dashboard')->assertRedirect('/');
     }
 
-    public function test_non_admin_cannot_open_user_management(): void
+    public static function forbiddenPagesPerRole(): array
     {
-        $sales = User::where('username', 'sales')->firstOrFail();
+        return [
+            'collection' => ['collection', ['/users', '/sales/invoice', '/sales/telecollection']],
+            'sales' => ['sales', ['/users', '/collection/letters']],
+            'admin' => ['admin', ['/sales/invoice', '/sales/telecollection']],
+        ];
+    }
 
-        $this->actingAs($sales)->get('/users')->assertForbidden();
+    #[DataProvider('forbiddenPagesPerRole')]
+    public function test_role_cannot_open_other_role_pages(string $username, array $pages): void
+    {
+        $user = User::where('username', $username)->firstOrFail();
+
+        foreach ($pages as $page) {
+            $this->actingAs($user)->get($page)->assertForbidden();
+        }
     }
 }

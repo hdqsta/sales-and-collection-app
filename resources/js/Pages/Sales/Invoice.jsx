@@ -239,6 +239,9 @@ export default function Invoice({ invoices, filters }) {
                                         Jumlah
                                     </th>
                                     <th className="px-6 py-4 text-xs font-bold text-gray-900 uppercase">
+                                        Target Cash-in
+                                    </th>
+                                    <th className="px-6 py-4 text-xs font-bold text-gray-900 uppercase">
                                         Status
                                     </th>
                                     <th className="px-6 py-4 text-xs font-bold text-gray-900 uppercase text-center">
@@ -279,6 +282,14 @@ export default function Invoice({ invoices, filters }) {
                                                 {new Intl.NumberFormat(
                                                     "id-ID"
                                                 ).format(invoice.total_tagihan)}
+                                            </td>
+                                            <td className="px-6 py-4 text-sm text-gray-600">
+                                                {invoice.latest_follow_up
+                                                    ?.target_cash_in
+                                                    ? new Date(
+                                                          invoice.latest_follow_up.target_cash_in
+                                                      ).toLocaleDateString("id-ID")
+                                                    : "-"}
                                             </td>
                                             <td className="px-6 py-4">
                                                 {getStatusBadge(
@@ -341,7 +352,7 @@ export default function Invoice({ invoices, filters }) {
                                 ) : (
                                     <tr>
                                         <td
-                                            colSpan="7"
+                                            colSpan="8"
                                             className="px-6 py-10 text-center text-gray-400 italic"
                                         >
                                             Data invoice tidak ditemukan.

@@ -29,6 +29,11 @@ class Invoice extends Model
     {
         return $this->hasMany(FollowUp::class, 'invoice_id', 'invoice_id');
     }
+
+    public function latestFollowUp()
+    {
+        return $this->hasOne(FollowUp::class, 'invoice_id', 'invoice_id')->latestOfMany('created_at');
+    }
 public function getAgingGroupAttribute()
 {
     // 1. Cek Status Pembayaran DULU

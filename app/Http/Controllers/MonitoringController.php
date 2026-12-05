@@ -147,9 +147,11 @@ class MonitoringController extends Controller
     public function storeFollowUp(Request $request)
     {
         $validated = $request->validate([
-            'invoice_id' => 'required',
-            'status_progress' => 'required',
-            'catatan' => 'nullable',
+            'invoice_id' => 'required|exists:invoices,invoice_id',
+            'status_progress' => 'required|in:verifikasi_user,verifikasi_pembayaran,mapping_cash_in,surat_peringatan,surat_hutang,isolir,deaktivasi,pullout',
+            'catatan' => 'nullable|string',
+            // Deaktivasi/pullout = layanan diputus, tidak ada target pembayaran.
+            'target_cash_in' => 'nullable|required_unless:status_progress,deaktivasi,pullout|date|after_or_equal:today',
         ]);
 
         $invoice = Invoice::where('invoice_id', $validated['invoice_id'])->firstOrFail();
@@ -161,6 +163,7 @@ class MonitoringController extends Controller
             'sales_staff_id' => Auth::user()->user_id, 
             'status_progress' => $validated['status_progress'],
             'catatan' => $validated['catatan'] ?? '-',
+            'target_cash_in' => $validated['target_cash_in'] ?? null,
             'status_follow_up' => 'sudah',
         ]);
 

@@ -10,7 +10,9 @@ class InvoiceController extends Controller
 {
     public function index(Request $request)
     {
-        $query = Invoice::with('customer')
+        // Invoice sales = invoice yang sudah di-follow-up (laporan 4.10.7)
+        $query = Invoice::with(['customer', 'latestFollowUp'])
+            ->whereHas('followUps')
             ->orderBy('created_at', 'desc');
 
         // 1. Filter Search (Invoice ID / Nama Pelanggan)

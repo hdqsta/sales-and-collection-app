@@ -81,6 +81,7 @@ class InvoiceSeeder extends Seeder
                     'sales_staff_id' => 'SAL00' . rand(1, 3),
                     'status_progress' => ['verifikasi_user', 'surat_peringatan', 'isolir'][rand(0, 2)],
                     'catatan' => 'Follow up dummy otomatis oleh sistem.',
+                    'target_cash_in' => now()->addDays(rand(3, 30))->toDateString(),
                     'status_follow_up' => 'sudah',
                     'created_at' => now()->subDays(rand(1, 5)),
                     'updated_at' => now(),

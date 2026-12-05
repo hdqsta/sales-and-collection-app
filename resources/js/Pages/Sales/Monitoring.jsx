@@ -64,7 +64,11 @@ export default function Monitoring({ invoices, filters }) {
         invoice_id: "",
         status_progress: "",
         catatan: "",
+        target_cash_in: "",
     });
+
+    const today = new Date().toLocaleDateString("en-CA"); // YYYY-MM-DD, zona lokal
+    const needsTarget = !["deaktivasi", "pullout"].includes(formData.status_progress);
 
     // -- LOGIKA MODAL --
     const openModal = (invoice) => {
@@ -692,7 +696,43 @@ export default function Monitoring({ invoices, filters }) {
                                                 </svg>
                                             </div>
                                         </div>
+                                        {errors.status_progress && (
+                                            <p className="text-red-500 text-xs mt-1">
+                                                {errors.status_progress}
+                                            </p>
+                                        )}
                                     </div>
+
+                                    {/* Target Cash-in */}
+                                    {needsTarget && (
+                                        <div>
+                                            <label
+                                                htmlFor="target_cash_in"
+                                                className="block text-sm font-bold text-gray-800 mb-2"
+                                            >
+                                                Target Tanggal Cash-in
+                                            </label>
+                                            <input
+                                                id="target_cash_in"
+                                                type="date"
+                                                min={today}
+                                                required
+                                                value={formData.target_cash_in}
+                                                onChange={(e) =>
+                                                    setFormData(
+                                                        "target_cash_in",
+                                                        e.target.value
+                                                    )
+                                                }
+                                                className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-900 focus:border-blue-900 text-sm transition"
+                                            />
+                                            {errors.target_cash_in && (
+                                                <p className="text-red-500 text-xs mt-1">
+                                                    {errors.target_cash_in}
+                                                </p>
+                                            )}
+                                        </div>
+                                    )}
 
                                     {/* Catatan */}
                                     <div>

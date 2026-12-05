@@ -10,8 +10,7 @@ class CustomerController extends Controller
 {
     public function index(Request $request)
     {
-        // Ambil data customer + data Sales yang menanganinya
-        $query = Customer::with('salesStaff')
+        $query = Customer::query()
             ->orderBy('nama_pelanggan', 'asc');
 
         // Filter Pencarian

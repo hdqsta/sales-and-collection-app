@@ -22,16 +22,9 @@ class Customer extends Model
         'email', 
         'nomor_va',
         'layanan',
-        'sales_staff_id',
         'pic_name', 
         'pic_phone'
     ];
-
-    // Relasi ke User (Sales Staff)
-    public function salesStaff()
-    {
-        return $this->belongsTo(User::class, 'sales_staff_id', 'user_id');
-    }
 
     // Relasi ke Invoice
     public function invoices()

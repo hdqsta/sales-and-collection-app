@@ -136,15 +136,6 @@ export default function CustomerIndex({ customers, filters }) {
                                     </div>
 
                                     <div className="flex items-center gap-4">
-                                        <div className="text-right hidden md:block">
-                                            <span className="text-xs text-gray-500">
-                                                Sales:{" "}
-                                            </span>
-                                            <span className="text-xs font-semibold text-gray-700 uppercase">
-                                                {cust.sales_staff
-                                                    ?.nama_lengkap || "-"}
-                                            </span>
-                                        </div>
                                         {/* Panah Chevron */}
                                         <svg
                                             className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${
@@ -281,7 +272,7 @@ export default function CustomerIndex({ customers, filters }) {
                                                 </p>
                                             </div>
 
-                                            {/* Payment Method & Sales */}
+                                            {/* Layanan */}
                                             <div className="md:col-span-2">
                                                 <p className="text-xs text-gray-500 mb-1">
                                                     Layanan
@@ -289,15 +280,6 @@ export default function CustomerIndex({ customers, filters }) {
                                                 <p className="text-sm font-medium text-gray-800 uppercase">
                                                     {cust.layanan ||
                                                         "INTERNET BROADBAND"}
-                                                </p>
-                                            </div>
-                                            <div>
-                                                <p className="text-xs text-gray-500 mb-1">
-                                                    Sales Staff
-                                                </p>
-                                                <p className="text-sm font-medium text-gray-800 uppercase">
-                                                    {cust.sales_staff
-                                                        ?.nama_lengkap || "-"}
                                                 </p>
                                             </div>
                                         </div>

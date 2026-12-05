@@ -19,8 +19,7 @@ class CustomerController extends Controller
             $query->where(function($q) use ($search) {
                 $q->where('nama_pelanggan', 'like', "%{$search}%")
                   ->orWhere('customer_id', 'like', "%{$search}%")
-                  ->orWhere('nomor_kontrak', 'like', "%{$search}%")
-                  ->orWhere('id_perusahaan', 'like', "%{$search}%");
+                  ->orWhere('nomor_kontrak', 'like', "%{$search}%");
             });
         }
 

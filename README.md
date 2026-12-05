@@ -1,42 +1,131 @@
-Sistem Informasi Sales & Collection (SISC) ⚡
-Sistem berbasis web untuk memantau tagihan (invoicing), menghitung aging piutang, mencatat aktivitas follow-up sales, dan mengelola penerbitan surat peringatan (Collection Letter) secara otomatis.
+# Sales & Collection B2B
 
-Proyek ini dibangun menggunakan arsitektur Monolith Modern dengan Laravel sebagai backend dan React sebagai frontend, disatukan oleh Inertia.js.
+A web app for monitoring B2B customer payments at PLN Icon Plus SBU Regional Sumbagsel (Palembang): it groups every outstanding invoice into an **aging category**, lets **Sales** record follow-ups with a target cash-in date, lets **Collection** issue numbered collection letters, and gives the **Administrator** one place to load aging data, confirm payments and see the overall picture.
 
-🚀 Teknologi yang Digunakan
-Backend: Laravel 11 / 12 (PHP)
+Built during an internship (Kerja Praktik) as a redesign of the sales-collection workflow around the company's existing CRM.
 
-Frontend: React.js
+> **Status:** MVP complete and covered by feature tests; see [Limitations](#limitations) for what's not done.
 
-Bridge (Penghubung): Inertia.js (Server-side Routing, Client-side Rendering)
+![Admin dashboard](docs/screenshots/admin-dashboard.jpg)
 
-Styling: Tailwind CSS
+## The Problem
 
-Database: MySQL
+The existing CRM handled customers and transactions, but the collection side of the work was still largely manual:
 
-Build Tool: Vite
+- **No real-time aging view.** Staff could not see at a glance which customers were late and by how much, so follow-ups on overdue payments were often missed or late.
+- **Manual data entry.** Billing data was typed in by hand, which invited human error.
+- **Collection letters written by hand.** Staff had to check due dates periodically and draft warning letters themselves.
+- **Slow follow-up hurts cash flow.** Late collection delays cash-in and strains relationships with B2B customers.
 
-📋 Fitur Utama
+## The Solution
 
-1. Administrator
-   Dashboard Statistik: Melihat total user, total pelanggan, cash-in bulan ini, dan grafik distribusi aging.
+| Problem | How the app solves it |
+|---|---|
+| No aging view | Every invoice is classified automatically from its due date into **Lancar, Aging 0–4** (1–30, 31–60, 61–90, 91–120, >120 days overdue); monitoring pages filter by aging and the admin sees the distribution as a chart |
+| Manual data entry | Admin **uploads the aging data as Excel/CSV** from a template; customers and invoices are created or updated by ID, and each invalid row is reported with its line number and reason instead of failing the whole file |
+| Hand-written letters | Collection creates a letter from the invoice (warning, outstanding confirmation, or debt statement); the app assigns a **sequential number per month** (e.g. `001/COLL/ICON+/XII/2026`) and renders a printable A4 letter |
+| Slow follow-up | Sales records each follow-up (progress status, notes, **target cash-in date**); followed-up invoices appear in the Sales invoice list, ready to **print** |
+| Unclear payment status | Admin **confirms or rejects** payments; confirming writes a cash-in record and marks the invoice paid, and a paid invoice cannot be confirmed twice or rejected |
 
-User Management: CRUD (Create, Read, Update, Delete) pengguna aplikasi.
+## Screenshots
 
-Monitoring Global: Memantau seluruh aktivitas sales dan collection.
+| Admin: monitoring with aging distribution | Collection: monitoring by aging |
+|---|---|
+| ![Admin monitoring](docs/screenshots/admin-monitoring.jpg) | ![Collection monitoring](docs/screenshots/collection-monitoring.jpg) |
+| **Collection: printable collection letter** | **Sales: follow-up with target cash-in** |
+| ![Collection letter](docs/screenshots/collection-letter.jpg) | ![Sales follow-up](docs/screenshots/sales-follow-up.jpg) |
+| **Sales: printable invoice** | |
+| ![Sales invoice](docs/screenshots/sales-invoice.jpg) | |
 
-2. Sales Staff
-   Monitoring Invoice: Melihat daftar tagihan pelanggan.
+All customers, contract numbers, bank accounts and signatures in the demo data and printed documents are fictional, and every printed page is watermarked **DOKUMEN DEMO**.
 
-Filter Canggih: Filter berdasarkan Aging (Lancar, 0-4), Tanggal, dan Pencarian.
+## Features
 
-Follow Up: Mencatat riwayat penagihan non-formal (telepon, kunjungan).
+**Administrator**
+- Dashboard with active invoices, customers needing action, collection rate, recent follow-ups and upcoming due invoices
+- User management: create, edit, search, activate/deactivate (deactivated users can't log in or reset their password), with a guard against deleting your own account
+- Monitoring: totals for users, customers, letters and this month's cash-in, aging distribution chart, follow-up status
+- Cash-in: confirm or reject payments, filter by status
+- Data Master: download the template, upload `.xlsx`/`.csv` (max 5 MB), see created/updated counts and per-row errors, browse uploaded data by upload date
 
-3. Collection Staff
-   Create Collection Letter: Membuat surat formal berdasarkan tingkat keterlambatan.
+**Collection staff**
+- Monitoring of invoices filtered by period, aging category or customer
+- Create collection letters (type, billing period, due date, notes) with automatic monthly numbering
+- Collection letter list filtered by period and type; view and print/save each letter as PDF
 
-Support: Verifikasi, Surat Peringatan (SP1, SP2, SP3), Surat Isolir, Surat Pencabutan.
+**Sales staff**
+- Monitoring with follow-up: update progress status (user verification, payment verification, cash-in mapping, warning letter, debt letter, isolation, deactivation, pullout), notes and target cash-in date (not required once the service is deactivated or pulled out)
+- Invoice list of followed-up invoices, searchable by invoice or customer ID, with a printable A4 invoice (tax breakdown and amount in words)
+- Telecollection log of all follow-ups, filtered by status and date
 
-Letter History: Melihat riwayat surat yang pernah diterbitkan.
+**All roles**
+- Cash-in list (read-only for non-admins), customer information with filters
+- Forgot password: reset link by email, same response whether or not the email is registered
+- Indonesian validation messages; ID/EN switch for the interface
 
-Logic Mapping: Sistem otomatis memetakan input user ke kategori database yang standar.
+**Platform**
+- Role-based routes via a custom `role:` middleware, checked again in controllers for admin-only actions
+- Inertia.js: server-side routing in Laravel, pages rendered by React
+
+## Tech Stack
+
+Laravel 12 · PHP 8.2+ · Inertia.js 2 · React 19 · Tailwind CSS · Chart.js · SweetAlert2 · OpenSpout (Excel/CSV) · MySQL · Vite · PHPUnit
+
+## Getting Started
+
+```bash
+git clone https://github.com/hdqsta/sales-and-collection-app.git
+cd sales-and-collection-app
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+# create a MySQL database and set DB_* in .env, then:
+php artisan migrate --seed   # demo accounts and fictional sample data
+npm run build
+php artisan serve
+```
+
+Open http://localhost:8000 and log in with a demo account (password: `password123`):
+
+| Role       | Username     | Email                    |
+|------------|--------------|--------------------------|
+| Admin      | `admin`      | admin@example.com        |
+| Collection | `collection` | collection@example.com   |
+| Sales      | `sales`      | sales@example.com        |
+
+Password reset emails use `MAIL_MAILER=log` by default, so the email and its reset link are written to `storage/logs/laravel.log`. Set SMTP details in `.env` to send real email.
+
+For development, `composer dev` runs the server, queue, log viewer and Vite together.
+
+## Tests
+
+```bash
+composer test
+```
+
+Feature tests (run on in-memory SQLite) cover role-based page access, sales follow-up and target cash-in rules, collection letter creation and numbering, invoice and letter printing, Data Master upload (valid rows, invalid rows, updates), cash-in confirm/reject, user management, and the password reset flow including deactivated accounts.
+
+## Project Structure
+
+```
+app/Http/Controllers/MonitoringController.php        Monitoring per role, follow-ups, letter creation
+app/Http/Controllers/CollectionLetterController.php  Letter list and printable letter
+app/Http/Controllers/InvoiceController.php           Sales invoice list and printable invoice
+app/Http/Controllers/CashInController.php            Cash-in list, confirm/reject
+app/Http/Controllers/DataMasterController.php        Aging data upload and history
+app/Services/DataMasterImporter.php                  Excel/CSV parsing, row validation, upsert
+app/Models/Invoice.php                               Aging category from due date
+app/Models/CollectionLetter.php                      Letter types and monthly numbering
+app/Http/Middleware/RoleMiddleware.php               Role-based route protection
+resources/js/Pages/                                  React pages per role (Admin, Collection, Sales)
+resources/views/print/                               Printable invoice and letters
+tests/Feature/                                       Feature tests
+```
+
+## Limitations
+
+- **Login with Google** is shown on the login page but not wired up yet.
+- No integration with the company's CRM or WhatsApp; data comes in through the Data Master upload.
+- PDFs come from the browser's print dialog rather than server-side generation.
+- Server-side messages are always in Indonesian; the ID/EN switch only changes the interface text.

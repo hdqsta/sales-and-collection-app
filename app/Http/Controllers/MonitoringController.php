@@ -28,9 +28,7 @@ class MonitoringController extends Controller
             $totalCustomers = Customer::count();
             
             // Hitung Surat Collection
-            $collectionLetters = FollowUp::whereIn('status_progress', [
-                'surat_peringatan', 'surat_hutang', 'sko', 'surat_isolir', 'surat_pencabutan'
-            ])->count();
+            $collectionLetters = CollectionLetter::count();
             
             // Total Cash In (Bulan Ini)
             $totalCashIn = Invoice::where('status_pembayaran', 'paid')

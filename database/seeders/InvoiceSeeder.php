@@ -78,7 +78,7 @@ class InvoiceSeeder extends Seeder
                     'follow_up_id' => 'FU-' . time() . $i,
                     'invoice_id' => (string)$invoiceId,
                     'customer_id' => $cust['id'],
-                    'sales_staff_id' => 2,
+                    'sales_staff_id' => 'SAL00' . rand(1, 3),
                     'status_progress' => ['verifikasi_user', 'surat_peringatan', 'isolir'][rand(0, 2)],
                     'catatan' => 'Follow up dummy otomatis oleh sistem.',
                     'status_follow_up' => 'sudah',

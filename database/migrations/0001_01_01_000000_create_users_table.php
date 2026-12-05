@@ -19,6 +19,7 @@ return new class extends Migration
     $table->string('email', 100)->unique();
     $table->enum('role', ['administrator', 'collection_staff', 'sales_staff']);
     $table->enum('status', ['aktif', 'nonaktif']);
+    $table->rememberToken();
     $table->timestamps();
 });
 

@@ -6,17 +6,16 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
-{
-    // Ubah tipe kolom dari ENUM yang kaku menjadi VARCHAR(50) yang fleksibel
-    DB::statement("ALTER TABLE follow_ups MODIFY COLUMN status_progress VARCHAR(50) NOT NULL");
-}
+    {
+        // Ubah ENUM yang kaku menjadi VARCHAR(50) agar status progress fleksibel
+        Schema::table('follow_ups', function (Blueprint $table) {
+            $table->string('status_progress', 50)->change();
+        });
+    }
 
-public function down(): void
-{
-    // Kembalikan ke ENUM (Opsional, tidak disarankan)
-}
+    public function down(): void
+    {
+        // Tidak dikembalikan ke ENUM: data status baru bisa tidak muat.
+    }
 };

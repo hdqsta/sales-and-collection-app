@@ -107,5 +107,7 @@ class DatabaseSeeder extends Seeder
         foreach ($invoices as $inv) {
             Invoice::create($inv);
         }
+
+        $this->call([UserTambahanSeeder::class, InvoiceSeeder::class]);
     }
 }

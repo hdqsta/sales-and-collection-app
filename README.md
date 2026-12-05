@@ -6,7 +6,7 @@ Built during an internship (Kerja Praktik) as a redesign of the sales-collection
 
 > **Status:** MVP complete and covered by feature tests; see [Limitations](#limitations) for what's not done.
 
-![Admin dashboard](docs/screenshots/admin-dashboard.jpg)
+![Admin dashboard: payments to check](docs/screenshots/admin-dashboard.jpg)
 
 ## The Problem
 
@@ -59,7 +59,7 @@ All customers, contract numbers, bank accounts and signatures in the demo data a
 ## Features
 
 **Administrator**
-- Dashboard with active invoices, customers needing action, collection rate, recent follow-ups and upcoming due invoices
+- Dashboard opens on the payments to check: unpaid invoices whose target cash-in date has arrived, each linked to its cash-in row
 - User management: create, edit, search, activate/deactivate (deactivated users can't log in or reset their password), with a guard against deleting your own account
 - Monitoring: totals for users, customers, letters and this month's cash-in, aging distribution chart, follow-up status
 - Cash-in: confirm or reject payments, filter by status
@@ -76,6 +76,7 @@ All customers, contract numbers, bank accounts and signatures in the demo data a
 - Telecollection log of all follow-ups, filtered by status and date
 
 **All roles**
+- A work queue on the dashboard, most urgent first: Sales sees invoices nobody has followed up, Collection sees overdue invoices without a letter, the Administrator sees payments to check
 - Cash-in list (read-only for non-admins), customer information with filters
 - Forgot password: reset link by email, same response whether or not the email is registered
 - Indonesian validation messages; ID/EN switch for the interface

@@ -148,4 +148,32 @@ export default {
     confirm_payment_text: "Pembayaran invoice {id} akan ditandai lunas dan dicatat sebagai cash-in.",
     reject_payment_q: "Tolak pembayaran?",
     reject_payment_text: "Pembayaran invoice {id} akan ditolak. Aksi ini tidak bisa dibatalkan.",
+
+    // Data Master
+    data_master_sub: "Upload data aging pelanggan dari Excel/CSV",
+    download_template: "Download Template",
+    upload_date: "Tanggal Upload",
+    uploaded_by: "Diupload Oleh",
+    description: "Keterangan",
+    optional: "Opsional",
+    drop_file: "Tarik file ke sini atau klik untuk memilih",
+    file_format_hint: "Excel (.xlsx) atau CSV, maks. 5 MB",
+    columns: "Kolom",
+    upload_update_hint: "Baris dengan ID invoice yang sudah ada akan diperbarui.",
+    upload: "Upload",
+    uploading: "Mengunggah...",
+    import_summary: "{file}: {created} data baru, {updated} data diperbarui.",
+    import_skipped: "{n} baris dilewati:",
+    row_n: "Baris {n}",
+    search_master: "ID pelanggan, nama, atau ID invoice...",
+
+    // Customer info
+    customer_info_sub: "Data kontak dan kontrak pelanggan",
+    search_customer: "Cari nama, ID pelanggan, atau nomor kontrak...",
+    contract_no: "Nomor Kontrak",
+    phone: "Telepon",
+    address: "Alamat",
+    pic_name: "Nama PIC",
+    pic_phone: "Telepon PIC",
+    no_customers: "Pelanggan tidak ditemukan.",
 };

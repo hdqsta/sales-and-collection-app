@@ -148,4 +148,32 @@ export default {
     confirm_payment_text: "Invoice {id} will be marked paid and recorded as cash-in.",
     reject_payment_q: "Reject payment?",
     reject_payment_text: "The payment for invoice {id} will be rejected. This can't be undone.",
+
+    // Data Master
+    data_master_sub: "Upload customer aging data from Excel/CSV",
+    download_template: "Download Template",
+    upload_date: "Upload Date",
+    uploaded_by: "Uploaded By",
+    description: "Description",
+    optional: "Optional",
+    drop_file: "Drop a file here or click to choose",
+    file_format_hint: "Excel (.xlsx) or CSV, max 5 MB",
+    columns: "Columns",
+    upload_update_hint: "Rows with an existing invoice ID update that invoice.",
+    upload: "Upload",
+    uploading: "Uploading...",
+    import_summary: "{file}: {created} created, {updated} updated.",
+    import_skipped: "{n} rows skipped:",
+    row_n: "Row {n}",
+    search_master: "Customer ID, name or invoice ID...",
+
+    // Customer info
+    customer_info_sub: "Customer contact and contract details",
+    search_customer: "Search name, customer ID or contract number...",
+    contract_no: "Contract No.",
+    phone: "Phone",
+    address: "Address",
+    pic_name: "PIC Name",
+    pic_phone: "PIC Phone",
+    no_customers: "No customers found.",
 };

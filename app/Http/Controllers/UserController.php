@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\User;
+use Illuminate\Database\QueryException;
 use Illuminate\Http\Request;
 use Inertia\Inertia;
 use Illuminate\Support\Facades\Hash;
@@ -112,7 +113,16 @@ class UserController extends Controller
             return back()->withErrors(['error' => 'Anda tidak dapat menghapus akun sendiri.']);
         }
 
-        $user->delete();
+        try {
+            $user->delete();
+        } catch (QueryException $e) {
+            // 23000 = masih dirujuk foreign key (follow-up, surat, cash-in, upload data).
+            if ($e->getCode() !== '23000') {
+                throw $e;
+            }
+
+            return back()->withErrors(['error' => 'User ini punya riwayat aktivitas sehingga tidak bisa dihapus. Nonaktifkan saja akunnya.']);
+        }
 
         return redirect()->route('users.index')->with('success', 'User berhasil dihapus.');
     }

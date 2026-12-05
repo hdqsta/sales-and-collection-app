@@ -57,6 +57,7 @@ class InvoiceSeeder extends Seeder
 
         // 2. Data Invoice
         $invoices = [];
+        $followUps = [];
         
         for ($i = 1; $i <= 20; $i++) {
             $cust = $customers[array_rand($customers)];
@@ -93,7 +94,7 @@ class InvoiceSeeder extends Seeder
 
             // 3. History Follow Up
             if (!$isPaid && rand(0, 1)) {
-                DB::table('follow_ups')->insert([
+                $followUps[] = [
                     'follow_up_id' => 'FU-' . time() . $i,
                     'invoice_id' => (string)$invoiceId,
                     'customer_id' => $cust['id'],
@@ -104,10 +105,12 @@ class InvoiceSeeder extends Seeder
                     'status_follow_up' => 'sudah',
                     'created_at' => now()->subDays(rand(1, 5)),
                     'updated_at' => now(),
-                ]);
+                ];
             }
         }
 
         DB::table('invoices')->insert($invoices);
+        // Follow-up setelah invoice ada (follow_ups.invoice_id punya foreign key).
+        DB::table('follow_ups')->insert($followUps);
     }
 }

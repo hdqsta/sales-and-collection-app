@@ -157,6 +157,10 @@ class MonitoringController extends Controller
 
         $invoice = Invoice::where('invoice_id', $validated['invoice_id'])->firstOrFail();
 
+        if (in_array($invoice->status_pembayaran, ['paid', 'rejected'], true)) {
+            return redirect()->back()->with('error', 'Invoice ini sudah selesai diproses, tidak perlu follow-up.');
+        }
+
         FollowUp::create([
             'follow_up_id' => 'FU-'.strtoupper(Str::random(12)),
             'invoice_id' => $validated['invoice_id'],

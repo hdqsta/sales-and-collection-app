@@ -137,7 +137,9 @@ export default function Monitoring({ invoices, filters }) {
                                     <td className={tdClass}>{date(inv.tanggal_jatuh_tempo)}</td>
                                     <td className={`${tdClass} text-right`}>
                                         <div className="flex justify-end gap-2">
-                                            {inv.follow_ups?.length > 0 ? (
+                                            {["Lunas", "Ditolak"].includes(inv.aging_category) ? (
+                                                <span className="text-xs font-semibold text-slate-400">{t("done")}</span>
+                                            ) : inv.follow_ups?.length > 0 ? (
                                                 <Badge tone="green">{t("followed_up")}</Badge>
                                             ) : (
                                                 <Button size="sm" onClick={() => openFollowUp(inv)}>{t("follow_up")}</Button>

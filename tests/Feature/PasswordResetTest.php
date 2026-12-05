@@ -59,6 +59,22 @@ class PasswordResetTest extends TestCase
         Notification::assertNothingSent();
     }
 
+    public function test_inactive_user_can_neither_login_nor_reset_password(): void
+    {
+        Notification::fake();
+        $user = User::where('username', 'sales')->firstOrFail();
+        $user->update(['status' => 'nonaktif']);
+
+        $this->post('/login', ['username' => 'sales', 'password' => 'password123'])
+            ->assertSessionHasErrors('username');
+        $this->post('/login', ['username' => $user->email, 'password' => 'password123'])
+            ->assertSessionHasErrors('username');
+        $this->assertGuest();
+
+        $this->post('/forgot-password', ['email' => $user->email])->assertSessionHas('success');
+        Notification::assertNothingSent();
+    }
+
     public function test_invalid_token_is_rejected(): void
     {
         $user = User::where('username', 'sales')->firstOrFail();

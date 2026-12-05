@@ -22,7 +22,8 @@ class PasswordResetController extends Controller
     {
         $request->validate(['email' => ['required', 'email']]);
 
-        $status = Password::sendResetLink($request->only('email'));
+        // Akun nonaktif diperlakukan seperti email tidak terdaftar.
+        $status = Password::sendResetLink([...$request->only('email'), 'status' => 'aktif']);
 
         if ($status === Password::RESET_THROTTLED) {
             throw ValidationException::withMessages([
@@ -51,7 +52,7 @@ class PasswordResetController extends Controller
         ]);
 
         $status = Password::reset(
-            $request->only('email', 'password', 'password_confirmation', 'token'),
+            [...$request->only('email', 'password', 'password_confirmation', 'token'), 'status' => 'aktif'],
             function (User $user, string $password) {
                 // Cast 'hashed' di model User yang meng-hash password.
                 $user->forceFill([

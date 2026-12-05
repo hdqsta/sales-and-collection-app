@@ -27,9 +27,9 @@ class LoginController extends Controller
         // 2. Ambil status 'Remember Me'
         $remember = $request->boolean('remember');
 
-        // 3. Cek Login (Bisa pakai Username atau Email)
-        if (Auth::attempt(['username' => $request->username, 'password' => $request->password], $remember) ||
-            Auth::attempt(['email' => $request->username, 'password' => $request->password], $remember)) {
+        // 3. Cek Login (Bisa pakai Username atau Email); akun nonaktif tidak bisa masuk
+        if (Auth::attempt(['username' => $request->username, 'password' => $request->password, 'status' => 'aktif'], $remember) ||
+            Auth::attempt(['email' => $request->username, 'password' => $request->password, 'status' => 'aktif'], $remember)) {
             
             // Regenerasi session untuk keamanan
             $request->session()->regenerate();

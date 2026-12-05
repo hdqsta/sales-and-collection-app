@@ -5,13 +5,6 @@ import { useLanguage } from "@/Contexts/LanguageContext";
 export default function Dashboard({ auth, statistik }) {
     const { lang, t } = useLanguage();
 
-    const formatRole = (role) => {
-        if (role === "administrator") return "Administrator";
-        if (role === "sales_staff") return lang === "id" ? "Staff Sales" : "Sales Staff";
-        if (role === "collection_staff") return lang === "id" ? "Staff Kolektor" : "Collection Staff";
-        return role;
-    };
-
     const formatCurrency = (value) => {
         return new Intl.NumberFormat("id-ID", {
             style: "currency",
@@ -52,13 +45,13 @@ export default function Dashboard({ auth, statistik }) {
                     <p className="text-slate-500 text-sm font-medium">
                         {t("logged_in_as")}{" "}
                         <span className="font-bold text-blue-600 bg-blue-50 px-2.5 py-1 rounded-lg text-xs tracking-wide">
-                            {formatRole(auth.user.role)}
+                            {t(`role_${auth.user.role}`)}
                         </span>
                     </p>
                 </div>
                 <div className="flex items-center gap-2 text-xs font-bold text-slate-400 uppercase tracking-widest bg-slate-50 px-4 py-2 rounded-xl border border-slate-100">
                     <span className="h-2 w-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    System Online
+                    {t("system_online")}
                 </div>
             </div>
 
@@ -181,14 +174,14 @@ export default function Dashboard({ auth, statistik }) {
                                     <div className="flex-1 min-w-0">
                                         <div className="flex items-center justify-between gap-2">
                                             <p className="text-xs font-bold text-slate-800 truncate">
-                                                {act.invoice?.customer?.nama_pelanggan || "Pelanggan"}
+                                                {act.invoice?.customer?.nama_pelanggan || "-"}
                                             </p>
                                             <span className="text-[10px] font-semibold text-slate-400 flex-shrink-0">
-                                                {formatDate(act.tanggal_follow_up || act.created_at)}
+                                                {formatDate(act.created_at)}
                                             </span>
                                         </div>
                                         <p className="text-[11px] text-slate-500 mt-1 line-clamp-2">
-                                            {act.catatan_follow_up}
+                                            {act.catatan}
                                         </p>
                                         <div className="flex items-center gap-1.5 mt-2">
                                             <span className="text-[9px] font-black text-slate-400 uppercase tracking-widest">
@@ -251,7 +244,7 @@ export default function Dashboard({ auth, statistik }) {
                                         return (
                                             <tr key={index} className="text-xs hover:bg-slate-50 transition-colors">
                                                 <td className="py-3 pr-2 font-bold text-slate-800 max-w-[120px] truncate">
-                                                    {inv.customer?.nama_pelanggan || "Customer"}
+                                                    {inv.customer?.nama_pelanggan || "-"}
                                                 </td>
                                                 <td className="py-3 font-semibold text-slate-700">
                                                     {formatCurrency(inv.total_tagihan)}

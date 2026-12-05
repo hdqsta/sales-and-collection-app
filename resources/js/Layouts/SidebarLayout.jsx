@@ -10,31 +10,17 @@ export default function SidebarLayout({ children }) {
     const user = auth.user;
     const userRole = user.role; // 'administrator', 'sales_staff', 'collection_staff'
 
-    // Translate Menu Names Helper
-    const getMenuName = (name) => {
-        switch (name) {
-            case "Dashboard":
-                return t("dashboard");
-            case "User Management":
-                return t("user_management");
-            case "Monitoring":
-                return t("monitoring");
-            case "Cash-in":
-                return t("cash_in");
-            case "Customer Info":
-                return t("customer_info");
-            case "Data Master":
-                return t("data_master");
-            case "Collection Letter":
-                return t("collection_letters");
-            case "Invoice":
-                return t("invoice");
-            case "Tellecollection":
-            case "Telecollection":
-                return t("telecollection");
-            default:
-                return name;
-        }
+    // Kunci terjemahan per nama menu
+    const menuKeys = {
+        Dashboard: "dashboard",
+        "User Management": "user_management",
+        Monitoring: "monitoring",
+        "Cash-in": "cash_in",
+        "Customer Info": "customer_info",
+        "Data Master": "data_master",
+        "Collection Letter": "collection_letters",
+        Invoice: "invoice",
+        Telecollection: "telecollection",
     };
 
     // 2. Definisikan Menu berdasarkan Role
@@ -167,7 +153,7 @@ export default function SidebarLayout({ children }) {
                 ),
             },
             {
-                name: "Tellecollection",
+                name: "Telecollection",
                 route: "/sales/telecollection",
                 icon: (
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -214,13 +200,6 @@ export default function SidebarLayout({ children }) {
 
     const userInitials = getInitials(user.nama_lengkap || user.name);
 
-    const formatRole = (role) => {
-        if (role === "administrator") return "Administrator";
-        if (role === "sales_staff") return lang === "id" ? "Staff Sales" : "Sales Staff";
-        if (role === "collection_staff") return lang === "id" ? "Staff Kolektor" : "Collection Staff";
-        return role;
-    };
-
     const dateLocale = lang === "id" ? "id-ID" : "en-US";
     const formattedDate = new Date().toLocaleDateString(dateLocale, {
         weekday: "long",
@@ -264,7 +243,7 @@ export default function SidebarLayout({ children }) {
                                 <span className={`mr-3 transition-colors ${isActive ? "text-white" : "text-slate-400 group-hover:text-slate-200"}`}>
                                     {menu.icon}
                                 </span>
-                                {getMenuName(menu.name)}
+                                {t(menuKeys[menu.name])}
                             </Link>
                         );
                     })}
@@ -281,7 +260,7 @@ export default function SidebarLayout({ children }) {
                                 {user.nama_lengkap || user.name}
                             </p>
                             <p className="text-xs text-slate-400 font-medium uppercase tracking-wider">
-                                {formatRole(userRole)}
+                                {t(`role_${userRole}`)}
                             </p>
                         </div>
                     </div>

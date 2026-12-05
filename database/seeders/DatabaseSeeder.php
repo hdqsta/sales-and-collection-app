@@ -54,10 +54,10 @@ class DatabaseSeeder extends Seeder
             'customer_id' => '100000000551',
             'nama_pelanggan' => 'PT Maju Jaya',
             'alamat' => 'Jl. Jenderal Sudirman No. 10, Palembang',
-            'no_telepon' => '08123456789',
+            'no_telepon' => '0711-555-0100',
             'email' => 'contact@majujaya.example.com',
             'pic_name' => 'Andi Pratama',
-            'pic_phone' => '08129876543'
+            'pic_phone' => '0711-555-0101'
         ]);
 
         // 3. Seed Master Data (BARU: Jembatan Customer -> Invoice)

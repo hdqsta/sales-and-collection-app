@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import { Link, usePage } from "@inertiajs/react";
 import { useLanguage } from "@/Contexts/LanguageContext";
 
@@ -6,6 +6,15 @@ export default function SidebarLayout({ children }) {
     const { url, props } = usePage();
     const { auth } = props;
     const { lang, setLang, t } = useLanguage();
+    // Di bawah lg sidebar jadi drawer; tertutup otomatis saat pindah halaman atau Escape.
+    const [navOpen, setNavOpen] = useState(false);
+    useEffect(() => setNavOpen(false), [url]);
+    useEffect(() => {
+        if (!navOpen) return;
+        const onKey = (e) => e.key === "Escape" && setNavOpen(false);
+        window.addEventListener("keydown", onKey);
+        return () => window.removeEventListener("keydown", onKey);
+    }, [navOpen]);
 
     const user = auth.user;
     const userRole = user.role; // 'administrator', 'sales_staff', 'collection_staff'
@@ -210,19 +219,24 @@ export default function SidebarLayout({ children }) {
 
     return (
         <div className="flex h-screen bg-canvas font-sans antialiased">
+            {navOpen && (
+                <div className="fixed inset-0 z-40 bg-slate-900/60 lg:hidden" onClick={() => setNavOpen(false)} aria-hidden="true" />
+            )}
+
             {/* --- SIDEBAR --- */}
-            <aside className="w-64 bg-shell text-slate-200 flex flex-col fixed h-full shadow-xl z-50">
+            <aside
+                id="app-sidebar"
+                className={`w-64 bg-shell text-slate-200 flex flex-col fixed inset-y-0 left-0 shadow-xl z-50 transition-[transform,visibility] duration-200 lg:visible lg:translate-x-0 ${
+                    navOpen ? "visible translate-x-0" : "invisible -translate-x-full"
+                }`}
+            >
                 {/* Logo Section */}
-                <div className="p-6 bg-white flex items-center justify-center border-b border-slate-100 h-20 shadow-sm">
-                    <img
-                        src="/images/pln-kuning.png"
-                        alt="PLN Logo"
-                        className="h-[44px] w-auto"
-                    />
-                    <div className="ml-3 font-extrabold text-brand text-lg leading-tight tracking-tight">
+                {/* Tinggi sama dengan header (h-16) supaya garis bawahnya sejajar */}
+                <div className="flex h-16 flex-shrink-0 items-center gap-3 border-b border-slate-800 px-6">
+                    <img src="/images/pln-kuning.png" alt="" className="h-9 w-9 rounded-md" />
+                    <div className="text-base font-extrabold leading-tight text-brand">
                         PLN
-                        <br />
-                        <span className="text-brand-deep text-sm font-semibold tracking-normal">Icon Plus</span>
+                        <span className="block text-xs font-semibold text-slate-300">Icon Plus</span>
                     </div>
                 </div>
 
@@ -280,15 +294,28 @@ export default function SidebarLayout({ children }) {
             </aside>
 
             {/* --- MAIN CONTENT WRAPPER --- */}
-            <main className="flex-1 ml-64 overflow-y-auto h-screen">
-                <header className="bg-white border-b border-slate-100 h-16 flex items-center px-8 justify-between sticky top-0 z-40 shadow-sm">
-                    <h2 className="text-lg font-bold text-slate-900 tracking-tight">
-                        {t("system_title")}
-                    </h2>
-                    
+            <main className="flex-1 lg:ml-64 overflow-y-auto h-screen min-w-0">
+                <header className="bg-white border-b border-slate-100 h-16 flex items-center gap-3 px-4 md:px-8 justify-between sticky top-0 z-30 shadow-sm">
+                    <div className="flex min-w-0 items-center gap-3">
+                        <button
+                            type="button"
+                            onClick={() => setNavOpen(true)}
+                            aria-label={t("open_menu")}
+                            aria-expanded={navOpen}
+                            aria-controls="app-sidebar"
+                            className="rounded-lg p-2 text-slate-600 transition-colors hover:bg-slate-100 active:bg-slate-200 focus-visible:outline focus-visible:outline-2 focus-visible:outline-blue-500 lg:hidden"
+                        >
+                            <svg className="h-5 w-5" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16" />
+                            </svg>
+                        </button>
+                        <h2 className="truncate text-lg font-bold text-slate-900 tracking-tight">
+                            {t("system_title")}
+                        </h2>
+                    </div>
+
                     <div className="flex items-center gap-6">
-                        {/* Elegant Date Display */}
-                        <div className="flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-50 border border-slate-100 px-3.5 py-1.5 rounded-xl">
+                        <div className="hidden md:flex items-center gap-2 text-xs font-medium text-slate-500 bg-slate-50 border border-slate-100 px-3.5 py-1.5 rounded-xl">
                             {formattedDate}
                         </div>
 
@@ -320,7 +347,7 @@ export default function SidebarLayout({ children }) {
                     </div>
                 </header>
 
-                <div className="p-8 max-w-7xl mx-auto">{children}</div>
+                <div className="p-4 md:p-8 max-w-7xl mx-auto">{children}</div>
             </main>
         </div>
     );

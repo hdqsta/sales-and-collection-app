@@ -270,4 +270,7 @@ export default {
     queue_reason_target: "Target cash-in {date}",
     queue_reason_due: "Jatuh tempo {date}",
     queue_empty: "Tidak ada yang menunggu. Antrian kosong.",
+
+    // Mobile nav
+    open_menu: "Buka menu",
 };

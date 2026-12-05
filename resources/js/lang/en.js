@@ -270,4 +270,7 @@ export default {
     queue_reason_target: "Target cash-in {date}",
     queue_reason_due: "Due {date}",
     queue_empty: "Nothing waiting. The queue is clear.",
+
+    // Mobile nav
+    open_menu: "Open menu",
 };

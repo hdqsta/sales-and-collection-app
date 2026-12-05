@@ -6,7 +6,7 @@ import { useLanguage } from "@/Contexts/LanguageContext";
 // Satu gaya untuk semua halaman; acuan visual = Dashboard.
 
 export const inputClass =
-    "w-full rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-colors disabled:bg-slate-50 disabled:text-slate-500";
+    "w-full min-w-0 rounded-xl border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-slate-800 placeholder:text-slate-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-500/20 outline-none transition-colors disabled:bg-slate-50 disabled:text-slate-500";
 
 export const labelClass =
     "block text-sm font-semibold text-slate-600 mb-1.5";

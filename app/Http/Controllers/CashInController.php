@@ -56,7 +56,6 @@ class CashInController extends Controller
                 'invoices' => $query->paginate(10)->withQueryString(),
                 'stats' => $stats,
                 'filters' => $request->only(['search', 'status']),
-                'auth_user' => $user,
             ]);
         }
 

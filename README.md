@@ -27,6 +27,23 @@ The existing CRM handled customers and transactions, but the collection side of 
 | Slow follow-up | Sales records each follow-up (progress status, notes, **target cash-in date**); followed-up invoices appear in the Sales invoice list, ready to **print** |
 | Unclear payment status | Admin **confirms or rejects** payments; confirming writes a cash-in record and marks the invoice paid, and a paid invoice cannot be confirmed twice or rejected |
 
+## Workflow
+
+```mermaid
+flowchart LR
+    A["Admin uploads aging data<br/>(.xlsx / .csv)"] --> B["Customers & invoices<br/>created or updated"]
+    B --> C{"Aging from due date<br/>Lancar · Aging 0–4"}
+    C --> S["Sales: follow-up<br/>status, notes,<br/>target cash-in"]
+    C --> K["Collection: create letter<br/>numbered per month"]
+    S --> I["Sales: print invoice"]
+    K --> L["Collection: print letter"]
+    I --> P["Customer pays"]
+    L --> P
+    P --> V{"Admin: confirm payment?"}
+    V -- confirm --> D["Invoice paid +<br/>cash-in recorded"]
+    V -- reject --> R["Invoice rejected"]
+```
+
 ## Screenshots
 
 | Admin: monitoring with aging distribution | Collection: monitoring by aging |
@@ -66,6 +83,84 @@ All customers, contract numbers, bank accounts and signatures in the demo data a
 **Platform**
 - Role-based routes via a custom `role:` middleware, checked again in controllers for admin-only actions
 - Inertia.js: server-side routing in Laravel, pages rendered by React
+
+## Data Model
+
+Main tables and their key columns. IDs are business identifiers (strings) taken from the source data rather than auto-increment numbers.
+
+```mermaid
+erDiagram
+    USERS ||--o{ FOLLOW_UPS : "records (sales_staff_id)"
+    USERS ||--o{ COLLECTION_LETTERS : "creates (created_by)"
+    USERS ||--o{ CASH_INS : "confirms (input_by)"
+    USERS ||--o{ MASTER_DATA : "uploads (upload_by)"
+    CUSTOMERS ||--o{ MASTER_DATA : has
+    CUSTOMERS ||--o{ INVOICES : billed
+    MASTER_DATA ||--o{ INVOICES : "source of"
+    INVOICES ||--o{ FOLLOW_UPS : "followed up by"
+    INVOICES ||--o{ COLLECTION_LETTERS : "subject of"
+    INVOICES ||--o{ CASH_INS : "paid by"
+
+    USERS {
+        string user_id PK
+        string username UK
+        string email UK
+        string nama_lengkap
+        enum role "administrator | collection_staff | sales_staff"
+        enum status "aktif | nonaktif"
+    }
+    CUSTOMERS {
+        string customer_id PK
+        string nama_pelanggan
+        string nomor_kontrak
+        string pic_name
+        string pic_phone
+    }
+    MASTER_DATA {
+        string master_data_id PK
+        string customer_id FK
+        string periode
+        date tanggal_upload
+        string upload_by FK
+        string no_kontrak "nullable"
+        string file_source
+    }
+    INVOICES {
+        string invoice_id PK
+        string customer_id FK
+        string master_data_id FK
+        date tanggal_invoice
+        date tanggal_jatuh_tempo "drives aging category"
+        string periode_tagihan
+        decimal total_tagihan
+        enum status_pembayaran "unpaid | partial | paid | rejected"
+    }
+    FOLLOW_UPS {
+        string follow_up_id PK
+        string invoice_id FK
+        string sales_staff_id FK
+        string status_progress
+        text catatan
+        date target_cash_in "nullable"
+    }
+    COLLECTION_LETTERS {
+        string letter_id PK
+        string no_surat "001/COLL/ICON+/XII/2026"
+        string invoice_id FK
+        enum tipe_surat "peringatan | konfirmasi_outstanding | surat_hutang"
+        date tanggal_jatuh_tempo
+        int aging_category
+        string created_by FK
+    }
+    CASH_INS {
+        string cash_in_id PK
+        string invoice_id FK
+        decimal jumlah_pembayaran
+        date tanggal_cash_in
+        string input_by FK
+        enum status "pending | confirmed | rejected"
+    }
+```
 
 ## Tech Stack
 
@@ -129,3 +224,4 @@ tests/Feature/                                       Feature tests
 - No integration with the company's CRM or WhatsApp; data comes in through the Data Master upload.
 - PDFs come from the browser's print dialog rather than server-side generation.
 - Server-side messages are always in Indonesian; the ID/EN switch only changes the interface text.
+- Relationships between tables are enforced in the application (Eloquent), not by database foreign-key constraints.

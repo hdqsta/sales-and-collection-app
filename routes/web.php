@@ -10,6 +10,7 @@ use App\Http\Controllers\InvoiceController;
 use App\Http\Controllers\CustomerController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\CollectionLetterController;
+use App\Http\Controllers\DataMasterController;
 use Inertia\Inertia; 
 
 /*
@@ -65,6 +66,10 @@ Route::get('/collection/letters/{letter}/print', [CollectionLetterController::cl
         // Resource otomatis membuat route index, create, store, edit, update, destroy
         // Jadi tidak perlu mendefinisikan route delete/get manual lagi di bawah
         Route::resource('users', UserController::class);
+
+        Route::get('/data-master', [DataMasterController::class, 'index'])->name('data-master.index');
+        Route::post('/data-master/upload', [DataMasterController::class, 'upload'])->name('data-master.upload');
+        Route::get('/data-master/template', [DataMasterController::class, 'template'])->name('data-master.template');
     });
 
 

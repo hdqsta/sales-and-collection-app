@@ -34,6 +34,25 @@ class InvoiceSeeder extends Seeder
                     'updated_at' => now(),
                 ]
             );
+
+            // Kontrak per pelanggan (seolah hasil upload Data Master)
+            DB::table('master_data')->updateOrInsert(
+                ['master_data_id' => 'MD-' . $c['id']],
+                [
+                    'customer_id' => $c['id'],
+                    'periode' => now()->translatedFormat('F Y'),
+                    'tanggal_upload' => now()->subDays(3)->toDateString(),
+                    'upload_by' => 'ADM001',
+                    'no_kontrak' => $c['kontrak'],
+                    'tanggal_mulai_kontrak' => '2023-01-01',
+                    'tanggal_berakhir_kontrak' => now()->addYear()->endOfYear()->toDateString(),
+                    'periode_pembayaran' => 'bulanan',
+                    'status_kontrak' => 'aktif',
+                    'keterangan' => 'Layanan Internet Corporate',
+                    'created_at' => now(),
+                    'updated_at' => now(),
+                ]
+            );
         }
 
         // 2. Data Invoice
@@ -57,7 +76,7 @@ class InvoiceSeeder extends Seeder
             $invoices[] = [
                 'invoice_id' => (string)$invoiceId, // Pastikan jadi string
                 'customer_id' => $cust['id'],
-                'master_data_id' => 'MD-' . rand(1000, 9999),
+                'master_data_id' => 'MD-' . $cust['id'],
                 
                 // No Invoice mengikuti format ID baru
                 'no_invoice' => $invoiceId . '/DEMO/' . date('Y'),

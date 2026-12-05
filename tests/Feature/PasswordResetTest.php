@@ -28,8 +28,11 @@ class PasswordResetTest extends TestCase
         $this->post('/forgot-password', ['email' => $user->email])->assertSessionHas('success');
 
         $token = null;
-        Notification::assertSentTo($user, ResetPassword::class, function ($n) use (&$token) {
+        Notification::assertSentTo($user, ResetPassword::class, function ($n) use (&$token, $user) {
             $token = $n->token;
+            $mail = $n->toMail($user);
+            $this->assertSame('Reset Password', $mail->subject);
+            $this->assertSame('Buat Password Baru', $mail->actionText);
             return true;
         });
 

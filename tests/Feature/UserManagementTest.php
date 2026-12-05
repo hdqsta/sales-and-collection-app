@@ -46,7 +46,10 @@ class UserManagementTest extends TestCase
     {
         $this->actingAs($this->admin())
             ->post('/users', $this->validPayload(['username' => 'sales', 'role' => 'superadmin']))
-            ->assertSessionHasErrors(['username', 'role']);
+            ->assertSessionHasErrors([
+                'username' => 'Username sudah dipakai.',
+                'role' => 'Role yang dipilih tidak valid.',
+            ]);
 
         $this->assertNull(User::find('SAL099'));
     }

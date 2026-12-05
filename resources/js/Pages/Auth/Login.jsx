@@ -1,7 +1,8 @@
 import React from "react";
-import { Head, useForm, Link } from "@inertiajs/react";
+import { Head, useForm, Link, usePage } from "@inertiajs/react";
 
 export default function Login() {
+    const { flash } = usePage().props;
     // Menggunakan hook useForm dari Inertia untuk manajemen state form yang mudah
     const { data, setData, post, processing, errors } = useForm({
         username: "", // Sesuai dengan LoginController yang kita buat
@@ -67,6 +68,15 @@ export default function Login() {
                         Silakan masuk ke akun Anda
                     </p>
 
+                    {flash?.success && (
+                        <div
+                            role="status"
+                            className="mb-6 rounded-lg bg-green-50 border border-green-200 px-4 py-3 text-sm text-green-800"
+                        >
+                            {flash.success}
+                        </div>
+                    )}
+
                     <form onSubmit={submit} className="space-y-6">
                         {/* Input Username */}
                         <div>
@@ -131,7 +141,7 @@ export default function Login() {
                             </label>
 
                             <Link
-                                href="#"
+                                href="/forgot-password"
                                 className="text-sm text-gray-400 hover:text-gray-600"
                             >
                                 Forgot Password?

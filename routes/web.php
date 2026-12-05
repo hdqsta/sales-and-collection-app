@@ -2,6 +2,7 @@
 
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Auth\LoginController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MonitoringController;
 use App\Http\Controllers\CashInController;
@@ -27,6 +28,14 @@ Route::get('/', function () {
 // 2. Proses Login & Logout
 Route::post('/login', [LoginController::class, 'login']); 
 Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
+
+// Lupa password (link reset dikirim lewat mailer; lokal MAIL_MAILER=log -> storage/logs/laravel.log)
+Route::middleware('guest')->group(function () {
+    Route::get('/forgot-password', [PasswordResetController::class, 'create'])->name('password.request');
+    Route::post('/forgot-password', [PasswordResetController::class, 'store'])->name('password.email');
+    Route::get('/reset-password/{token}', [PasswordResetController::class, 'edit'])->name('password.reset');
+    Route::post('/reset-password', [PasswordResetController::class, 'update'])->name('password.update');
+});
 
 // 3. Middleware Group (Wajib Login)
 Route::middleware(['auth', 'verified'])->group(function () {

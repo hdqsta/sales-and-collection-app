@@ -119,6 +119,11 @@ class CashInController extends Controller
 
         $invoice = Invoice::where('invoice_id', $id)->firstOrFail();
 
+        // Invoice lunas sudah punya catatan cash-in; menolaknya membuat data tidak konsisten.
+        if ($invoice->status_pembayaran === 'paid') {
+            return redirect()->back()->with('error', 'Invoice yang sudah lunas tidak bisa ditolak.');
+        }
+
         $invoice->update([
             'status_pembayaran' => 'rejected',
         ]);
